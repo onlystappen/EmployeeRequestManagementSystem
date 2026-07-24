@@ -1,0 +1,11 @@
+namespace ERMS.Application.DTOs.Common
+{
+    /// <summary>Sayfalanmış liste sonuçları için genel zarf (envelope).</summary>
+    public class PagedResultDto<T>
+    {
+        public int Page { get; set; }
+        public int PageSize { get; set; }
+        public int TotalCount { get; set; }
+        public List<T> Items { get; set; } = new();
+    }
+}

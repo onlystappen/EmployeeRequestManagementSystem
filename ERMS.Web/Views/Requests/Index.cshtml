@@ -1,0 +1,45 @@
+@model RequestListViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>@Model.Title</h3>
+    <a asp-action="Create" class="btn btn-primary">+ Yeni Talep</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small">Durum</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">Tümü</option>
+                    @foreach (var s in new[] { "Draft", "Pending", "Approved", "Rejected", "Cancelled" })
+                    {
+                        <option value="@s" selected="@(Model.Status == s)">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small">Talep Türü</label>
+                <select name="typeId" class="form-select form-select-sm">
+                    <option value="">Tümü</option>
+                    @foreach (var t in Model.RequestTypes)
+                    {
+                        <option value="@t.RequestTypeId" selected="@(Model.TypeId == t.RequestTypeId)">@t.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small">Ara (başlık)</label>
+                <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="Başlıkta ara..." />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary btn-sm w-100">Filtrele</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("_RequestListTable", Model)

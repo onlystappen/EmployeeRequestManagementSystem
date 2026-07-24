@@ -1,0 +1,72 @@
+@model UserDto
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+    var departments = ViewBag.Departments as List<DepartmentDto>;
+    var managers = ViewBag.PossibleManagers as List<UserDto>;
+}
+
+<h3 class="mb-3">Kullanıcıyı Düzenle: @Model.FirstName @Model.LastName</h3>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="EditUser" asp-route-id="@Model.UserId" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Ad</label>
+                    <input name="FirstName" value="@Model.FirstName" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Soyad</label>
+                    <input name="LastName" value="@Model.LastName" class="form-control" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Rol</label>
+                    <select name="Role" class="form-select">
+                        <option value="1" selected="@(Model.Role == "Employee")">Employee</option>
+                        <option value="2" selected="@(Model.Role == "Manager")">Manager</option>
+                        <option value="3" selected="@(Model.Role == "Admin")">Admin</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Departman</label>
+                    <select name="DepartmentId" class="form-select">
+                        <option value="">-- Seçiniz --</option>
+                        @if (departments != null)
+                        {
+                            @foreach (var d in departments)
+                            {
+                                <option value="@d.DepartmentId" selected="@(Model.DepartmentId == d.DepartmentId)">@d.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Yönetici</label>
+                    <select name="ManagerId" class="form-select">
+                        <option value="">-- Yok --</option>
+                        @if (managers != null)
+                        {
+                            @foreach (var m in managers)
+                            {
+                                <option value="@m.UserId" selected="@(Model.ManagerId == m.UserId)">@m.FirstName @m.LastName</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4 form-check mt-4">
+                    <input type="checkbox" class="form-check-input" name="IsActive" value="true" checked="@Model.IsActive" />
+                    <label class="form-check-label">Aktif Kullanıcı</label>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <a asp-action="Users" class="btn btn-link">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>

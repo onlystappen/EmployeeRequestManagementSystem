@@ -1,0 +1,21 @@
+@model RequestFormViewModel
+@{
+    ViewData["Title"] = "Talebi Düzenle";
+}
+
+<h3 class="mb-3">Taslak Talebi Düzenle</h3>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="@Model.RequestId" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            @await Html.PartialAsync("_RequestFormFields", Model)
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" name="submitAction" value="draft" class="btn btn-outline-secondary">Taslak Olarak Kaydet</button>
+                <button type="submit" name="submitAction" value="submit" class="btn btn-primary">Gönder</button>
+                <a asp-action="Details" asp-route-id="@Model.RequestId" class="btn btn-link">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>

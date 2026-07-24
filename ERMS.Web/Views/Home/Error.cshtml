@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<h3 class="text-danger">Bir hata oluştu.</h3>
+@if (Model.ShowRequestId)
+{
+    <p class="text-muted">
+        <strong>İstek Kimliği:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+<a asp-controller="Requests" asp-action="Index" class="btn btn-outline-primary btn-sm">Ana Sayfaya Dön</a>

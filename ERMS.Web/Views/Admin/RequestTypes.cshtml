@@ -1,0 +1,80 @@
+@model RequestTypeAdminViewModel
+@{
+    ViewData["Title"] = "Talep Türü Yönetimi";
+}
+
+<h3 class="mb-3">Talep Türü Yönetimi</h3>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Yeni Talep Türü Ekle</h5>
+        <form asp-action="CreateRequestType" method="post" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small">Ad</label>
+                <input name="Name" class="form-control form-control-sm" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small">Açıklama</label>
+                <input name="Description" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-2 form-check ms-2 mt-4">
+                <input type="checkbox" class="form-check-input" name="RequiresApproval" value="true" checked />
+                <label class="form-check-label small">Onay Gerekir</label>
+            </div>
+            <div class="col-md-2 form-check mt-4">
+                <input type="checkbox" class="form-check-input" name="IsActive" value="true" checked />
+                <label class="form-check-label small">Aktif</label>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary btn-sm w-100">Ekle</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Ad</th>
+                <th>Açıklama</th>
+                <th class="text-center">Onay Gerekir mi?</th>
+                <th>Durum</th>
+                <th class="text-end">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rt in Model.RequestTypes)
+            {
+                var updateUrl = Url.Action("UpdateRequestType", "Admin");
+                var toggleUrl = Url.Action("ToggleRequestTypeActive", "Admin");
+                <tr>
+                    <td colspan="5" class="p-0">
+                        <form method="post" class="row g-2 align-items-center px-2 py-2 m-0">
+                            <input type="hidden" name="id" value="@rt.RequestTypeId" />
+                            <div class="col-md-3">
+                                <input name="name" value="@rt.Name" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-4">
+                                <input name="description" value="@rt.Description" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-2 text-center">
+                                <input type="checkbox" name="requiresApproval" value="true" checked="@rt.RequiresApproval" />
+                                <input type="hidden" name="isActive" value="@rt.IsActive.ToString().ToLower()" />
+                            </div>
+                            <div class="col-md-1">
+                                @await Html.PartialAsync("_StatusBadge", rt.IsActive ? "Approved" : "Cancelled")
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <button type="submit" formaction="@updateUrl" class="btn btn-sm btn-outline-primary">Kaydet</button>
+                                <button type="submit" formaction="@toggleUrl" name="active" value="@(!rt.IsActive)" class="btn btn-sm @(rt.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                    @(rt.IsActive ? "Pasife Al" : "Aktif Et")
+                                </button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

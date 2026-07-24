@@ -1,0 +1,13 @@
+@model string
+@{
+    var trText = Model switch
+    {
+        "Draft" => "Taslak",
+        "Pending" => "Beklemede",
+        "Approved" => "Onaylandı",
+        "Rejected" => "Reddedildi",
+        "Cancelled" => "İptal Edildi",
+        _ => Model
+    };
+}
+<span class="badge badge-status-@Model">@trText</span>

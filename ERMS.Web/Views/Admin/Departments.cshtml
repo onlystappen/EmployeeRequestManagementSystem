@@ -1,0 +1,63 @@
+@model DepartmentAdminViewModel
+@{
+    ViewData["Title"] = "Departman Yönetimi";
+}
+
+<h3 class="mb-3">Departman Yönetimi</h3>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Yeni Departman Ekle</h5>
+        <form asp-action="CreateDepartment" method="post" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small">Ad</label>
+                <input name="Name" class="form-control form-control-sm" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small">Açıklama</label>
+                <input name="Description" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary btn-sm w-100">Ekle</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Ad</th>
+                <th>Açıklama</th>
+                <th>Kullanıcı Sayısı</th>
+                <th class="text-end">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.Departments)
+            {
+                var updateUrl = Url.Action("UpdateDepartment", "Admin");
+                <tr>
+                    <td colspan="4" class="p-0">
+                        <form method="post" asp-action="UpdateDepartment" class="row g-2 align-items-center px-2 py-2 m-0">
+                            <input type="hidden" name="id" value="@d.DepartmentId" />
+                            <div class="col-md-3">
+                                <input name="name" value="@d.Name" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-5">
+                                <input name="description" value="@d.Description" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-2">@d.UserCount kullanıcı</div>
+                            <div class="col-md-2 text-end">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Kaydet</button>
+                                <button type="submit" formaction="@Url.Action("DeleteDepartment", "Admin")" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Bu departmanı silmek istediğinize emin misiniz?');">Sil</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

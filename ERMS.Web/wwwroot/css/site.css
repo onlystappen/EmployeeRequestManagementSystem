@@ -1,0 +1,63 @@
+:root {
+  --erms-primary: #2f4b7c;
+  --erms-primary-dark: #1e3557;
+  --erms-accent: #ff8c42;
+  --erms-bg: #f5f7fa;
+}
+
+body {
+  background-color: var(--erms-bg);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.erms-navbar {
+  background: linear-gradient(135deg, var(--erms-primary) 0%, var(--erms-primary-dark) 100%);
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.badge-status-Draft { background-color: #adb5bd; }
+.badge-status-Pending { background-color: #f0ad4e; }
+.badge-status-Approved { background-color: #28a745; }
+.badge-status-Rejected { background-color: #dc3545; }
+.badge-status-Cancelled { background-color: #6c757d; }
+
+.btn-primary {
+  background-color: var(--erms-primary);
+  border-color: var(--erms-primary);
+}
+.btn-primary:hover {
+  background-color: var(--erms-primary-dark);
+  border-color: var(--erms-primary-dark);
+}
+
+.timeline {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.timeline li {
+  border-left: 3px solid var(--erms-primary);
+  padding: 0.25rem 0 0.75rem 1rem;
+  margin-left: 0.5rem;
+  position: relative;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--erms-accent);
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 4rem auto;
+}

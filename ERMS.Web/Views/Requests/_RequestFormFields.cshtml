@@ -1,0 +1,52 @@
+@model RequestFormViewModel
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="RequestTypeId" class="form-label"></label>
+        <select asp-for="RequestTypeId" class="form-select">
+            <option value="">-- Seçiniz --</option>
+            @foreach (var t in Model.RequestTypes)
+            {
+                <option value="@t.RequestTypeId">@t.Name @(t.RequiresApproval ? "" : "(onaysız)")</option>
+            }
+        </select>
+        <span asp-validation-for="RequestTypeId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Priority" class="form-label"></label>
+        <select asp-for="Priority" class="form-select">
+            <option value="Low">Düşük</option>
+            <option value="Normal">Normal</option>
+            <option value="High">Yüksek</option>
+            <option value="Urgent">Acil</option>
+        </select>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="StartDate" class="form-label"></label>
+        <input asp-for="StartDate" class="form-control" />
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="EndDate" class="form-label"></label>
+        <input asp-for="EndDate" class="form-control" />
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" placeholder="Masraf/harcama talepleri için" />
+    </div>
+</div>

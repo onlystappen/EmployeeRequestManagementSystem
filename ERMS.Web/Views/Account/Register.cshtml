@@ -1,0 +1,54 @@
+﻿@using ERMS.Application.DTOs.Auth
+@model RegisterDto
+@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = null; // Sade görünüm
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kayıt Ol - ERMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 420px;">
+        <h3 class="text-center mb-4">Hesap Oluştur</h3>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                <div asp-validation-summary="All" class="text-danger mb-0"></div>
+            </div>
+        }
+
+        <form asp-action="Register" method="post">
+            <div class="mb-3">
+                <label class="form-label">Ad</label>
+                <input asp-for="FirstName" class="form-control" required placeholder="Adınız" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Soyad</label>
+                <input asp-for="LastName" class="form-control" required placeholder="Soyadınız" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">E-posta</label>
+                <input asp-for="Email" type="email" class="form-control" required placeholder="örnek@erms.com" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Parola</label>
+                <input asp-for="Password" type="password" class="form-control" required placeholder="******" />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Kayıt Ol</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a asp-action="Login" class="small text-decoration-none">Zaten hesabın var mı? Giriş Yap</a>
+        </div>
+    </div>
+
+</body>
+</html>
